@@ -173,7 +173,7 @@ var BFF_SEASONINGS = {
   showWholesale: true,
 
   blends: [
-    { key: 'garlic-pepper', name: 'Garlic Pepper',
+    { key: 'garlic-pepper', name: 'Garlic Cracked Pepper',
       note: 'Roasted garlic, cracked black pepper, sea salt' },
     { key: 'lemon-pepper',  name: 'Lemon Pepper',
       note: 'Lemon, cracked black pepper, sea salt' }
