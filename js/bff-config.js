@@ -144,6 +144,59 @@ var BFF_BEEF_NEXT_CUTS = 'March/April 2027';
 
 var BFF_SEASONINGS_LAUNCH = 'April 2027';
 
+/* ─── Signature Seasonings: blends and prices ──────────────────────────
+   The blends and the price of every way they can be bought. The shop
+   card reads all of it from here, so the pills, the price rows and the
+   summary line cannot drift from each other or from this file.
+
+   Nothing here puts seasonings on sale. While 'onSale' is false the card
+   shows the prices as a PREVIEW — the rows are visible and the button
+   still joins the notify list. There is no add-to-cart for seasonings
+   anywhere in the site yet, so flipping onSale to true marks the card as
+   available but does NOT build a checkout. Do not flip it until one
+   exists, or the card will promise something the site cannot do.
+
+     onSale         false  → preview only, launching on the date above
+     showWholesale  false  → publish retail prices only, and replace the
+                             wholesale rows with a single "ask us" line.
+                             Set this to false if you would rather not
+                             show a shop what a case costs you to sell.
+
+   blends → name is what the customer reads, note is the ingredient line.
+   tiers  → one row per way to buy. 'audience' groups them on the card;
+            'price' is per unit in dollars; 'min' is the smallest order
+            and shows as "12+ bottles". Delete or add a tier here and the
+            card follows with nothing else to edit.                      */
+
+var BFF_SEASONINGS = {
+  onSale:        false,
+  showWholesale: true,
+
+  blends: [
+    { key: 'garlic-pepper', name: 'Garlic Pepper',
+      note: 'Roasted garlic, cracked black pepper, sea salt' },
+    { key: 'lemon-pepper',  name: 'Lemon Pepper',
+      note: 'Lemon, cracked black pepper, sea salt' }
+  ],
+
+  tiers: [
+    { key:  'retail-bottle',
+      size: '5.5 oz bottle',  audience: 'retail',
+      price: 14, min: 1,
+      note: 'Labeled glass shaker, either blend' },
+
+    { key:  'case-bottle',
+      size: '5.5 oz bottle',  audience: 'wholesale',
+      price: 8,  min: 12,
+      note: 'Labeled, for shops and markets' },
+
+    { key:  'bulk-bag',
+      size: '32 oz bag',      audience: 'wholesale',
+      price: 30, min: 1,
+      note: 'Unlabeled, ready to private label' }
+  ]
+};
+
 /* ─── Sales Tax ────────────────────────────────────────────────────────
    READ THIS BEFORE CHANGING ANYTHING HERE, AND HAVE YOUR ACCOUNTANT
    CONFIRM IT. These are the rules the site applies, not tax advice.
