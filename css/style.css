@@ -4226,13 +4226,15 @@ button.beef-modal-photo-item:focus-visible {
    match, that height was forced on all of them. Collapsing the
    rows is what brings the row back into proportion.
    ============================================================= */
-.beef-cuts-drop {
+.beef-cuts-drop,
+.seasoning-drop {
   margin-bottom: 16px;
   border-top: 1px solid rgba(60,32,10,0.18);
   border-bottom: 1px solid rgba(60,32,10,0.18);
 }
 
-.beef-cuts-summary {
+.beef-cuts-summary,
+.seasoning-drop-summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4248,32 +4250,39 @@ button.beef-modal-photo-item:focus-visible {
   color: rgba(26,15,10,0.85);
   min-height: 44px;          /* tap target */
 }
-.beef-cuts-summary::-webkit-details-marker { display: none; }
-.beef-cuts-summary:hover { color: rgba(26,15,10,1); }
-.beef-cuts-summary:focus-visible {
+.beef-cuts-summary::-webkit-details-marker,
+.seasoning-drop-summary::-webkit-details-marker { display: none; }
+.beef-cuts-summary:hover,
+.seasoning-drop-summary:hover { color: rgba(26,15,10,1); }
+.beef-cuts-summary:focus-visible,
+.seasoning-drop-summary:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
   border-radius: 4px;
 }
 
-.beef-cuts-summary-text {
+.beef-cuts-summary-text,
+.seasoning-drop-summary-text {
   text-transform: none;
   letter-spacing: 0.02em;
   font-size: 12.5px;
   font-weight: 600;
 }
 
-.beef-cuts-chevron {
+.beef-cuts-chevron,
+.seasoning-drop-chevron {
   flex-shrink: 0;
   color: rgba(60,32,10,0.6);
   transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.beef-cuts-drop.is-open .beef-cuts-chevron { transform: rotate(180deg); }
+.beef-cuts-drop.is-open .beef-cuts-chevron,
+.seasoning-drop.is-open .seasoning-drop-chevron { transform: rotate(180deg); }
 
 /* The track animates from 0fr to 1fr, which resolves to the rows'
    natural height — no guessed max-height, so the motion never runs
    against empty space the way a max-height transition does. */
-.beef-cuts-track {
+.beef-cuts-track,
+.seasoning-drop-track {
   display: grid;
   grid-template-rows: 0fr;
   transition: grid-template-rows 0.26s cubic-bezier(0.4, 0, 0.2, 1);
@@ -4282,11 +4291,13 @@ button.beef-modal-photo-item:focus-visible {
    instant [open] goes away, so a close keyed to it never animates.
    JS sets the class first and only removes [open] once the track has
    finished collapsing. */
-.beef-cuts-drop.is-open .beef-cuts-track {
+.beef-cuts-drop.is-open .beef-cuts-track,
+.seasoning-drop.is-open .seasoning-drop-track {
   grid-template-rows: 1fr;
   transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
 }
-.beef-cuts-inner {
+.beef-cuts-inner,
+.seasoning-drop-inner {
   overflow: hidden;
   min-height: 0;             /* required, or the grid child refuses to shrink */
 }
@@ -4294,7 +4305,88 @@ button.beef-modal-photo-item:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
   .beef-cuts-track,
-  .beef-cuts-chevron { transition: none; }
+  .beef-cuts-chevron,
+  .seasoning-drop-track,
+  .seasoning-drop-chevron { transition: none; }
+}
+
+/* ── Seasoning price preview ──────────────────────────────────────
+   Prices for a product that is not on sale yet. Styled a shade
+   quieter than the beef list, which sells today, so the card reads
+   as a look-ahead rather than a storefront.                        */
+
+.seasoning-tier-group { margin-bottom: 10px; }
+.seasoning-tier-group:last-of-type { margin-bottom: 4px; }
+
+.seasoning-tier-head {
+  font-family: 'Lato', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: rgba(26,15,10,0.42);
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(26,15,10,0.1);
+}
+
+.seasoning-price-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(26,15,10,0.07);
+  font-family: 'Lato', sans-serif;
+}
+.seasoning-price-size {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgba(26,15,10,0.85);
+}
+.seasoning-price-note {
+  display: block;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(26,15,10,0.45);
+  margin-top: 1px;
+}
+.seasoning-price-amt {
+  font-size: 13px;
+  font-weight: 700;
+  color: #7A4A1A;
+  white-space: nowrap;
+  text-align: right;
+}
+.seasoning-price-unit {
+  font-size: 11px;
+  font-weight: 400;
+  color: rgba(26,15,10,0.45);
+}
+
+.seasoning-preview-note {
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  line-height: 1.5;
+  color: rgba(26,15,10,0.5);
+  margin: 10px 0 4px;
+}
+
+.seasoning-pill-note {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-transform: none;
+  color: rgba(26,15,10,0.4);
+  margin-top: 2px;
+}
+/* Full-width rather than hugging the text: two blends of different name
+   lengths otherwise sit as two ragged boxes of different widths. */
+.seasoning-pill--blend {
+  flex: 1 1 100%;
+  text-align: left;
+  border-radius: 10px;
+  padding: 6px 12px 7px;
 }
 
 /* Badge on a card whose stock has run out. Distinct from --soon, which

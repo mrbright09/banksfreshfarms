@@ -1334,37 +1334,27 @@
      content the moment [open] is removed, so a close animation keyed to
      [open] never runs. The class drives the animation and [open] is
      only cleared once the track has finished collapsing. */
-  (function beefCutsDrop() {
-    var drop = document.getElementById('beefCutsDrop');
+  /* A <details> that animates open, shared by the beef cuts list and the
+     seasoning price preview.
+
+     The open/close dance is driven by a class rather than the [open]
+     attribute, because the browser drops the content the instant [open]
+     goes away — a close keyed to it would never animate. JS removes the
+     class first and only drops [open] once the track has collapsed. */
+  function wireAnimatedDrop(drop, summarySel, trackSel, label, describe) {
     if (!drop) return;
-    var summary = drop.querySelector('.beef-cuts-summary');
-    var track   = drop.querySelector('.beef-cuts-track');
-    var label   = document.getElementById('beefCutsSummaryText');
+    var summary = drop.querySelector(summarySel);
+    var track   = drop.querySelector(trackSel);
+    if (!summary || !track) return;
 
     function reduced() {
       return window.matchMedia &&
              window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
-    /* Summary carries the state, so the row says something useful while
-       collapsed. Derived from BFF_BEEF_STOCK, so it cannot drift. */
-    function describe() {
-      var rows = drop.querySelectorAll('.beef-price-row[data-cut]');
-      var total = rows.length, inStock = 0, lowest = null;
-      rows.forEach(function (row) {
-        var st = beefStockFor(row.getAttribute('data-cut'));
-        if (!st || st.remaining <= 0) return;
-        inStock++;
-        var amt = row.querySelector('.beef-price-amt');
-        var n = amt ? parseFloat(amt.textContent.replace(/[^0-9.]/g, '')) : NaN;
-        if (!isNaN(n) && (lowest === null || n < lowest)) lowest = n;
-      });
-      if (!total) return 'Cuts & prices';
-      if (inStock === 0) return total + ' cuts · all sold out · see prices';
-      return inStock + ' of ' + total + ' cuts available' +
-             (lowest !== null ? ' · from $' + lowest.toFixed(2) + '/lb' : '');
-    }
-    if (label) label.textContent = describe();
+    /* The summary carries the state, so the row says something useful
+       while collapsed. */
+    if (label && typeof describe === 'function') label.textContent = describe();
 
     function open() {
       drop.open = true;
@@ -1400,20 +1390,193 @@
       if (drop.open && drop.classList.contains('is-open')) close();
       else open();
     });
+  }
+
+  (function beefCutsDrop() {
+    var drop = document.getElementById('beefCutsDrop');
+    if (!drop) return;
+
+    /* Derived from BFF_BEEF_STOCK, so the collapsed line cannot drift
+       from the rows inside. */
+    function describe() {
+      var rows = drop.querySelectorAll('.beef-price-row[data-cut]');
+      var total = rows.length, inStock = 0, lowest = null;
+      rows.forEach(function (row) {
+        var st = beefStockFor(row.getAttribute('data-cut'));
+        if (!st || st.remaining <= 0) return;
+        inStock++;
+        var amt = row.querySelector('.beef-price-amt');
+        var n = amt ? parseFloat(amt.textContent.replace(/[^0-9.]/g, '')) : NaN;
+        if (!isNaN(n) && (lowest === null || n < lowest)) lowest = n;
+      });
+      if (!total) return 'Cuts & prices';
+      if (inStock === 0) return total + ' cuts · all sold out · see prices';
+      return inStock + ' of ' + total + ' cuts available' +
+             (lowest !== null ? ' · from $' + lowest.toFixed(2) + '/lb' : '');
+    }
+
+    wireAnimatedDrop(drop, '.beef-cuts-summary', '.beef-cuts-track',
+                     document.getElementById('beefCutsSummaryText'), describe);
   })();
 
-  /* Signature Seasonings are not on sale yet. When a launch date is set,
-     the card says which month rather than an open-ended "Coming Soon". */
+  /* Signature Seasonings: blends and prices, painted from BFF_SEASONINGS.
+     The line is not on sale yet, so this is a preview \u2014 the prices are
+     shown so people can plan, and the button still joins the notify
+     list. Everything the card says comes from the config block, so the
+     pills, the rows and the collapsed summary cannot contradict each
+     other or the launch date. */
   (function paintSeasonings() {
     var when = (typeof BFF_SEASONINGS_LAUNCH === 'string') ? BFF_SEASONINGS_LAUNCH.trim() : '';
-    if (!when) return;
+    var cfg  = (typeof BFF_SEASONINGS === 'object' && BFF_SEASONINGS) ? BFF_SEASONINGS : {};
+    var blends = Array.isArray(cfg.blends) ? cfg.blends : [];
+    var tiers  = Array.isArray(cfg.tiers)  ? cfg.tiers  : [];
+    var onSale = cfg.onSale === true;
+    var showWholesale = cfg.showWholesale !== false;
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function price(n) {
+      return (n % 1) ? '$' + n.toFixed(2) : '$' + n;
+    }
+
+    /* \u2500\u2500 Headline copy \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
     var badge = document.getElementById('seasoningsBadge');
     var desc  = document.getElementById('seasoningsDesc');
     var btn   = document.getElementById('seasoningsNotifyBtn');
-    if (badge) badge.textContent = when;
-    if (desc)  desc.textContent  = 'Hand-crafted blends, Georgia-made. Launching ' + when +
-                                   '. Join the list and we\u2019ll tell you the week they drop.';
-    if (btn)   btn.textContent   = 'Tell Me When They Drop';
+
+    if (onSale) {
+      /* There is no seasoning checkout yet, so "available" sends people
+         to the contact form rather than promising a cart that is not
+         built. See the warning on onSale in bff-config.js. */
+      if (badge) badge.textContent = 'Available';
+      if (desc)  desc.textContent  = 'Hand-crafted blends, Georgia-made. Prices below — ' +
+                                     'get in touch and we’ll sort your order.';
+      if (btn)   btn.textContent   = 'Ask About Seasonings';
+    } else if (when) {
+      if (badge) badge.textContent = when;
+      if (desc)  desc.textContent  = 'Hand-crafted blends, Georgia-made. Launching ' + when +
+                                     '. Prices below so you can plan ahead.';
+      if (btn)   btn.textContent   = 'Tell Me When They Drop';
+    } else {
+      if (desc) desc.textContent = 'Hand-crafted blends, Georgia-made. Prices below so you ' +
+                                   'can plan ahead. Be first to know when they drop.';
+    }
+
+    /* The button is the only way to act on these prices, so it drops the
+       customer into the contact form with the enquiry already chosen and
+       a message written for them — the same move as the beef waitlist. */
+    if (btn) {
+      btn.addEventListener('click', function () {
+        var planIn = document.getElementById('contactPlan');
+        if (planIn) { planIn.value = 'seasonings-waitlist'; planIn.dataset.pickupDate = ''; }
+        setTimeout(function () {
+          var inquiry = document.getElementById('contactInquiry');
+          var message = document.getElementById('contactMessage');
+          if (inquiry) {
+            for (var i = 0; i < inquiry.options.length; i++) {
+              if (inquiry.options[i].text === 'Signature Seasonings') {
+                inquiry.selectedIndex = i; break;
+              }
+            }
+          }
+          if (message && !message.value) {
+            message.value = onSale
+              ? 'I’d like to order Signature Seasonings. Please let me know how.'
+              : (when
+                  ? 'Please tell me when Signature Seasonings launch in ' + when + '.'
+                  : 'Please tell me when Signature Seasonings are available.');
+          }
+        }, 80);
+      });
+    }
+
+    /* \u2500\u2500 Blend pills \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    var pills = document.getElementById('seasoningBlends');
+    if (pills && blends.length) {
+      pills.innerHTML = blends.map(function (b) {
+        return '<span class="seasoning-pill seasoning-pill--blend">' + esc(b.name) +
+               (b.note ? '<span class="seasoning-pill-note">' + esc(b.note) + '</span>' : '') +
+               '</span>';
+      }).join('');
+    }
+
+    /* \u2500\u2500 Price rows, grouped by who is buying \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    var retail    = tiers.filter(function (t) { return t.audience !== 'wholesale'; });
+    var wholesale = tiers.filter(function (t) { return t.audience === 'wholesale'; });
+
+    function rowsHtml(list) {
+      return list.map(function (t) {
+        var qty = (t.min > 1) ? t.min + '+ \u00b7 ' : '';
+        return '<div class="seasoning-price-row">' +
+                 '<span class="seasoning-price-size">' + esc(t.size) +
+                   (t.note ? '<span class="seasoning-price-note">' + qty + esc(t.note) + '</span>'
+                           : (qty ? '<span class="seasoning-price-note">' + qty.replace(/ \u00b7 $/, '') + '</span>' : '')) +
+                 '</span>' +
+                 '<span class="seasoning-price-amt">' + price(t.price) +
+                   '<span class="seasoning-price-unit"> each</span></span>' +
+               '</div>';
+      }).join('');
+    }
+    function group(head, inner) {
+      return '<div class="seasoning-tier-group">' +
+               '<div class="seasoning-tier-head">' + esc(head) + '</div>' + inner +
+             '</div>';
+    }
+
+    var box = document.getElementById('seasoningPrices');
+    if (box) {
+      var html = '';
+      if (retail.length) html += group('Retail', rowsHtml(retail));
+      if (wholesale.length) {
+        html += showWholesale
+          ? group('Wholesale & private label', rowsHtml(wholesale))
+          /* Prices withheld on purpose: see showWholesale in bff-config.js. */
+          : group('Wholesale & private label',
+              '<div class="seasoning-price-row"><span class="seasoning-price-size">' +
+              'Cases and 32 oz bags<span class="seasoning-price-note">Ask us for a ' +
+              'wholesale sheet</span></span></div>');
+      }
+      box.innerHTML = html;
+    }
+
+    /* \u2500\u2500 The honest footnote \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    var note = document.getElementById('seasoningPreviewNote');
+    if (note) {
+      if (onSale) {
+        note.hidden = true;
+      } else {
+        note.hidden = false;
+        note.textContent = when
+          ? 'Preview pricing for the ' + when + ' launch. Nothing can be ordered yet \u2014 ' +
+            'join the list and we\u2019ll tell you the week they drop.'
+          : 'Preview pricing. Nothing can be ordered yet \u2014 join the list and we\u2019ll ' +
+            'tell you when they drop.';
+      }
+    }
+
+    /* \u2500\u2500 Collapsed summary line \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    var drop = document.getElementById('seasoningDrop');
+    if (!drop || !tiers.length) { if (drop) drop.hidden = true; return; }
+
+    /* Kept short on purpose: the collapsed row is one line in a narrow
+       card, and a second line pushes the three shop cards out of step. */
+    function describe() {
+      var n = blends.length + (blends.length === 1 ? ' blend' : ' blends');
+      if (showWholesale && wholesale.length && retail.length) {
+        return n + ' \u00b7 retail & wholesale prices';
+      }
+      if (retail.length) {
+        var low = Math.min.apply(null, retail.map(function (t) { return t.price; }));
+        return n + ' \u00b7 prices from ' + price(low);
+      }
+      return n + ' \u00b7 see prices';
+    }
+
+    wireAnimatedDrop(drop, '.seasoning-drop-summary', '.seasoning-drop-track',
+                     document.getElementById('seasoningDropSummaryText'), describe);
   })();
 
   /* Waitlist buttons drop the customer into the contact form with the
