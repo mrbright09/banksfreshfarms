@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=110" />
+  <link rel="stylesheet" href="css/style.css?v=111" />
 </head>
 <body>
 
@@ -177,6 +177,10 @@
             </li>
           </ul>
           <p class="card-note" id="eggClosedNote" hidden>The Family Subscription is closed for the season. Our hens lay by daylight, and production falls through the winter months. Single dozens stay available year-round.</p>
+          <button type="button" class="card-invite" id="eggReopenBtn" hidden>
+            <span id="eggReopenLabel">Reopens in spring</span>
+            <span class="card-invite-cue">Join the list &#8594;</span>
+          </button>
           <div class="promo-flag" id="eggPromoFlag" hidden>
             <span class="promo-flag-tag">Through September</span>
             <span class="promo-flag-text" id="promoFlagText"><strong>$20 a month</strong> for 5 dozen while the season holds. Enrollment closes when the days shorten in September.</span>
@@ -276,9 +280,9 @@
           <p class="shop-card-desc" id="seasoningsDesc">Hand-crafted blends, Georgia-made. Be first to know when they drop.</p>
           <div class="seasoning-flavors" id="seasoningBlends"></div>
           <ul class="beef-price-list" id="seasoningPrices"></ul>
-          <button type="button" class="seasoning-wholesale" id="seasoningWholesaleBtn" hidden>
+          <button type="button" class="card-invite" id="seasoningWholesaleBtn" hidden>
             <span>Wholesale &amp; private label</span>
-            <span class="seasoning-wholesale-cue">Ask for a sheet &#8594;</span>
+            <span class="card-invite-cue">Ask for a sheet &#8594;</span>
           </button>
           <p class="seasoning-preview-note" id="seasoningPreviewNote"></p>
           <div class="seasoning-attrs">
@@ -774,8 +778,8 @@
 
 
 
-  <script src="js/bff-config.js?v=110"></script>
-  <script src="js/bff-supabase.js?v=110"></script>
-  <script src="js/main.js?v=110"></script>
+  <script src="js/bff-config.js?v=111"></script>
+  <script src="js/bff-supabase.js?v=111"></script>
+  <script src="js/main.js?v=111"></script>
 </body>
 </html>

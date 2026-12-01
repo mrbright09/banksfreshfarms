@@ -127,6 +127,44 @@
       if (el) el.hidden = on;
     });
 
+    /* A closed season is still a season people want to be told about.
+       Rather than only apologising for the gap, the card collects the
+       list for the reopening while the hens are off. */
+    var reopens = (typeof BFF_PROMO_FREE_DOZEN === 'object' && BFF_PROMO_FREE_DOZEN &&
+                   typeof BFF_PROMO_FREE_DOZEN.reopens === 'string')
+                 ? BFF_PROMO_FREE_DOZEN.reopens.trim() : '';
+    var reopenBtn = document.getElementById('eggReopenBtn');
+    if (reopenBtn) {
+      reopenBtn.hidden = on || !reopens;
+      var lbl = document.getElementById('eggReopenLabel');
+      if (lbl && reopens) lbl.textContent = 'Reopens in ' + reopens;
+      if (!reopenBtn.dataset.wired) {
+        reopenBtn.dataset.wired = '1';
+        reopenBtn.addEventListener('click', function () {
+          var planIn = document.getElementById('contactPlan');
+          if (planIn) { planIn.value = 'egg-subscription-waitlist'; planIn.dataset.pickupDate = ''; }
+          var contact = document.getElementById('contact');
+          if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            var inquiry = document.getElementById('contactInquiry');
+            var message = document.getElementById('contactMessage');
+            if (inquiry) {
+              for (var i = 0; i < inquiry.options.length; i++) {
+                if (inquiry.options[i].text === 'Poultry / Eggs Order') {
+                  inquiry.selectedIndex = i; break;
+                }
+              }
+            }
+            if (message && !message.value) {
+              message.value = 'Please add me to the list for the Family Subscription and let me '
+                            + 'know when it reopens'
+                            + (reopens ? ' in ' + reopens : '') + '.';
+            }
+          }, 80);
+        });
+      }
+    }
+
     var txt = {
       shopSingleAmt:  money(p.singleDozen),
       shopMonthlyAmt: money(p.monthlyTotal),
