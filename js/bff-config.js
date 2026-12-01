@@ -168,6 +168,12 @@ var BFF_SEASONINGS_LAUNCH = 'April 2027';
             them here to match it. The site must never list an
             ingredient the pack does not, or in a different order:
             the declaration is a legal statement, not marketing copy.
+
+            label → the artwork itself. 'thumb' rides on the card, the
+            other two open full screen when tapped, so a customer can
+            read the real ingredient panel before the line is on sale.
+            Drop the whole 'label' key and the card quietly falls back
+            to text only. Reprint the pack, re-export these.
    tiers  → one row per way to buy. 'audience' groups them on the card;
             'price' is per unit in dollars; 'min' is the smallest order
             and shows as "12+ bottles". Delete or add a tier here and the
@@ -182,13 +188,19 @@ var BFF_SEASONINGS = {
       name: 'Garlic & Cracked Pepper',
       note: 'Onion powder, garlic powder, dehydrated minced garlic, ' +
             'cracked black pepper, parsley, Celtic salt',
-      use:  'Steaks, burgers, chicken and roasted vegetables' },
+      use:  'Steaks, burgers, chicken and roasted vegetables',
+      label: { thumb: 'images/label-garlic-thumb.jpg',
+               front: 'images/label-garlic-front.jpg',
+               back:  'images/label-garlic-back.jpg' } },
 
     { key:  'lemon-pepper',
       name: 'Lemon Pepper',
       note: 'Black pepper, lemon peel, garlic powder, onion powder, ' +
             'parsley, Celtic salt',
-      use:  'Chicken, seafood, vegetables and grilled meats' }
+      use:  'Chicken, seafood, vegetables and grilled meats',
+      label: { thumb: 'images/label-lemon-thumb.jpg',
+               front: 'images/label-lemon-front.jpg',
+               back:  'images/label-lemon-back.jpg' } }
   ],
 
   tiers: [

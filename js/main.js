@@ -1497,10 +1497,31 @@
     var pills = document.getElementById('seasoningBlends');
     if (pills && blends.length) {
       pills.innerHTML = blends.map(function (b) {
-        return '<span class="seasoning-pill seasoning-pill--blend">' + esc(b.name) +
-               (b.note ? '<span class="seasoning-pill-note">' + esc(b.note) + '</span>' : '') +
-               (b.use  ? '<span class="seasoning-pill-use">Perfect for ' +
-                         esc(b.use).toLowerCase() + '</span>' : '') +
+        var art = b.label || {};
+        var thumb = art.thumb && art.front
+          ? '<button type="button" class="seasoning-pill-thumb"' +
+              ' data-zoom-src="' + esc(art.front) + '"' +
+              ' data-zoom-label="' + esc(b.name) + ' — front label"' +
+              ' aria-label="View the ' + esc(b.name) + ' label">' +
+              '<img src="' + esc(art.thumb) + '" alt="" loading="lazy" />' +
+            '</button>'
+          : '';
+        /* The ingredient panel is the whole argument for this line, so
+           it gets its own way in rather than living only as text. */
+        var readLabel = art.back
+          ? '<button type="button" class="seasoning-pill-read"' +
+              ' data-zoom-src="' + esc(art.back) + '"' +
+              ' data-zoom-label="' + esc(b.name) + ' — ingredients">' +
+              'Read the full label</button>'
+          : '';
+        return '<span class="seasoning-pill seasoning-pill--blend">' + thumb +
+               '<span class="seasoning-pill-text">' +
+                 '<span class="seasoning-pill-name">' + esc(b.name) + '</span>' +
+                 (b.note ? '<span class="seasoning-pill-note">' + esc(b.note) + '</span>' : '') +
+                 (b.use  ? '<span class="seasoning-pill-use">Perfect for ' +
+                           esc(b.use).toLowerCase() + '</span>' : '') +
+                 readLabel +
+               '</span>' +
                '</span>';
       }).join('');
     }
@@ -2262,11 +2283,14 @@
       opener = null;
     }
 
-    document.querySelectorAll('[data-zoom-src]').forEach(function (btn) {
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        open(btn.getAttribute('data-zoom-src'), btn.getAttribute('data-zoom-label'), btn);
-      });
+    /* Delegated rather than bound per button, so triggers painted in
+       later from config — the seasoning labels — work without depending
+       on which block of this file happens to run first. */
+    document.addEventListener('click', function (e) {
+      var btn = e.target && e.target.closest && e.target.closest('[data-zoom-src]');
+      if (!btn) return;
+      e.preventDefault();
+      open(btn.getAttribute('data-zoom-src'), btn.getAttribute('data-zoom-label'), btn);
     });
 
     if (closeBtn) closeBtn.addEventListener('click', close);
