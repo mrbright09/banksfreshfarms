@@ -823,8 +823,8 @@ ul  { list-style: none; }
 /* Seasoning flavor pills */
 .seasoning-flavors {
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
+  gap: 14px;
+  align-items: flex-start;
   margin-bottom: 14px;
 }
 .seasoning-pill {
@@ -4371,81 +4371,71 @@ button.beef-modal-photo-item:focus-visible {
   margin: 10px 0 4px;
 }
 
-.seasoning-pill-note {
-  display: block;
-  font-size: 9.5px;
-  font-weight: 400;
-  line-height: 1.45;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: rgba(26,15,10,0.45);
-  margin-top: 3px;
+/* ── Blend tiles ──────────────────────────────────────────────────
+   The label artwork, given a row of its own. A thumbnail small enough
+   to sit beside a paragraph is too small to read anything on, so each
+   blend gets a square tile and the ingredient panel moves behind a tap. */
+
+.seasoning-tile {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
 }
 
-/* Serving suggestion, lifted from the label's PERFECT FOR panel. Set a
-   shade lighter than the ingredients: the declaration is the thing that
-   has to be read, this is the thing that sells. */
-.seasoning-pill-use {
+.seasoning-tile-art {
   display: block;
-  font-size: 9.5px;
-  font-weight: 400;
-  font-style: italic;
-  letter-spacing: 0.02em;
-  text-transform: none;
-  color: rgba(26,15,10,0.36);
-  margin-top: 3px;
-}
-/* Full-width rather than hugging the text: two blends of different name
-   lengths otherwise sit as two ragged boxes of different widths. */
-.seasoning-pill--blend {
-  flex: 1 1 100%;
-  display: flex;
-  align-items: flex-start;
-  gap: 11px;
-  text-align: left;
-  border-radius: 10px;
-  padding: 9px 12px 10px;
-}
-.seasoning-pill-text { flex: 1 1 auto; min-width: 0; }
-.seasoning-pill-name { display: block; }
-
-/* The label artwork itself, tappable into the same zoom view the beef
-   photos use. */
-.seasoning-pill-thumb {
-  flex: 0 0 auto;
-  width: 56px;
-  height: 56px;
+  width: 100%;
+  aspect-ratio: 1;
   padding: 0;
-  margin-top: 1px;
   border: 1px solid rgba(26,15,10,0.18);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: hidden;
   background: var(--cream, #F5ECD7);
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s;
+  transition: transform 0.2s, border-color 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.seasoning-pill-thumb img {
+.seasoning-tile-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-.seasoning-pill-thumb:hover { border-color: rgba(26,15,10,0.4); transform: scale(1.04); }
-.seasoning-pill-thumb:focus-visible {
+.seasoning-tile-art:hover {
+  transform: scale(1.03);
+  border-color: rgba(26,15,10,0.42);
+}
+.seasoning-tile-art:focus-visible {
   outline: 2px solid var(--gold);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
-.seasoning-pill-read {
+/* Fixed height, because one blend's name wraps to two lines and the
+   other does not: without it the two Ingredients links sit at
+   different heights and the pair looks broken. */
+.seasoning-tile-name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.7em;
+  margin-top: 9px;
+  font-family: 'Lato', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+  color: rgba(26,15,10,0.72);
+}
+
+.seasoning-tile-link {
   position: relative;
   display: inline-block;
-  margin-top: 4px;
-  padding: 6px 0 7px;
+  padding: 4px 0 5px;
   border: none;
   background: none;
   font-family: 'Lato', sans-serif;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -4458,27 +4448,42 @@ button.beef-modal-photo-item:focus-visible {
   transition: color 0.2s, text-decoration-color 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-/* A ten-pixel line of text is not a thumb-sized target. The box is
-   grown to 44px without moving anything around it. */
-.seasoning-pill-read::after {
+/* A ten-pixel line of small caps is not a thumb-sized target. Grow the
+   box to 44px without moving anything around it. */
+.seasoning-tile-link::after {
   content: '';
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -14px;
+  right: -14px;
   top: 50%;
   transform: translateY(-50%);
   height: 44px;
 }
-.seasoning-pill-read:hover { color: #5A3510; text-decoration-color: #5A3510; }
-.seasoning-pill-read:focus-visible {
+.seasoning-tile-link:hover { color: #5A3510; text-decoration-color: #5A3510; }
+.seasoning-tile-link:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
   border-radius: 2px;
 }
 
+/* The declaration is a picture on screen; this keeps it as real text
+   for screen readers and search engines. */
+.seasoning-tile-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .seasoning-pill-thumb { transition: none; }
-  .seasoning-pill-thumb:hover { transform: none; }
+  .seasoning-tile-art { transition: none; }
+  .seasoning-tile-art:hover { transform: none; }
 }
 
 /* Badge on a card whose stock has run out. Distinct from --soon, which

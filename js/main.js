@@ -1496,33 +1496,40 @@
     /* \u2500\u2500 Blend pills \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
     var pills = document.getElementById('seasoningBlends');
     if (pills && blends.length) {
+      /* One tile per blend: the label big enough to read, its name under
+         it, and the ingredient panel a tap away. A thumbnail small
+         enough to sit beside text is too small to show anything, so the
+         art gets the row to itself. */
       pills.innerHTML = blends.map(function (b) {
         var art = b.label || {};
-        var thumb = art.thumb && art.front
-          ? '<button type="button" class="seasoning-pill-thumb"' +
+        var front = art.front
+          ? '<button type="button" class="seasoning-tile-art"' +
               ' data-zoom-src="' + esc(art.front) + '"' +
               ' data-zoom-label="' + esc(b.name) + ' — front label"' +
               ' aria-label="View the ' + esc(b.name) + ' label">' +
-              '<img src="' + esc(art.thumb) + '" alt="" loading="lazy" />' +
+              /* The tile shows a 420px copy; the full-size panel is only
+                 fetched when somebody actually opens it. */
+              '<img src="' + esc(art.thumb || art.front) + '" alt="" loading="lazy" />' +
             '</button>'
           : '';
-        /* The ingredient panel is the whole argument for this line, so
-           it gets its own way in rather than living only as text. */
-        var readLabel = art.back
-          ? '<button type="button" class="seasoning-pill-read"' +
+        var back = art.back
+          ? '<button type="button" class="seasoning-tile-link"' +
               ' data-zoom-src="' + esc(art.back) + '"' +
               ' data-zoom-label="' + esc(b.name) + ' — ingredients">' +
-              'Read the full label</button>'
+              'Ingredients</button>'
           : '';
-        return '<span class="seasoning-pill seasoning-pill--blend">' + thumb +
-               '<span class="seasoning-pill-text">' +
-                 '<span class="seasoning-pill-name">' + esc(b.name) + '</span>' +
-                 (b.note ? '<span class="seasoning-pill-note">' + esc(b.note) + '</span>' : '') +
-                 (b.use  ? '<span class="seasoning-pill-use">Perfect for ' +
-                           esc(b.use).toLowerCase() + '</span>' : '') +
-                 readLabel +
-               '</span>' +
-               '</span>';
+        /* The declaration is a picture now, which a screen reader and a
+           search engine cannot read. Keep it as real text too. */
+        var spoken = [];
+        if (b.note) spoken.push('Ingredients: ' + b.note + '.');
+        if (b.use)  spoken.push('Perfect for ' + b.use.toLowerCase() + '.');
+        return '<div class="seasoning-tile">' + front +
+                 '<span class="seasoning-tile-name">' + esc(b.name) + '</span>' +
+                 back +
+                 (spoken.length
+                   ? '<span class="seasoning-tile-sr">' + esc(spoken.join(' ')) + '</span>'
+                   : '') +
+               '</div>';
       }).join('');
     }
 
