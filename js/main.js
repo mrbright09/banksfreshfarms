@@ -1533,46 +1533,63 @@
       }).join('');
     }
 
-    /* \u2500\u2500 Price rows, grouped by who is buying \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    /* ── The price on the card face ─────────────────────────────
+       Retail only. The wholesale tiers sit behind an enquiry: see
+       showWholesale in bff-config.js for why they are not printed
+       next to the retail price. Same markup as the egg card's rows,
+       so the three shop cards read alike. */
     var retail    = tiers.filter(function (t) { return t.audience !== 'wholesale'; });
     var wholesale = tiers.filter(function (t) { return t.audience === 'wholesale'; });
-
-    function rowsHtml(list) {
-      return list.map(function (t) {
-        var qty = (t.min > 1) ? t.min + '+ \u00b7 ' : '';
-        return '<div class="seasoning-price-row">' +
-                 '<span class="seasoning-price-size">' + esc(t.size) +
-                   (t.note ? '<span class="seasoning-price-note">' + qty + esc(t.note) + '</span>'
-                           : (qty ? '<span class="seasoning-price-note">' + qty.replace(/ \u00b7 $/, '') + '</span>' : '')) +
-                 '</span>' +
-                 '<span class="seasoning-price-amt">' + price(t.price) +
-                   '<span class="seasoning-price-unit"> each</span></span>' +
-               '</div>';
-      }).join('');
-    }
-    function group(head, inner) {
-      return '<div class="seasoning-tier-group">' +
-               '<div class="seasoning-tier-head">' + esc(head) + '</div>' + inner +
-             '</div>';
-    }
+    var shown     = showWholesale ? retail.concat(wholesale) : retail;
 
     var box = document.getElementById('seasoningPrices');
     if (box) {
-      var html = '';
-      if (retail.length) html += group('Retail', rowsHtml(retail));
-      if (wholesale.length) {
-        html += showWholesale
-          ? group('Wholesale & private label', rowsHtml(wholesale))
-          /* Prices withheld on purpose: see showWholesale in bff-config.js. */
-          : group('Wholesale & private label',
-              '<div class="seasoning-price-row"><span class="seasoning-price-size">' +
-              'Cases and 32 oz bags<span class="seasoning-price-note">Ask us for a ' +
-              'wholesale sheet</span></span></div>');
-      }
-      box.innerHTML = html;
+      box.innerHTML = shown.map(function (t) {
+        /* A minimum is a condition of the price, not a footnote, so it
+           sits in the badge column rather than buried in grey. */
+        var badge = (t.min > 1) ? t.min + '+ bottles'
+                  : (t.audience === 'wholesale' ? 'Wholesale' : 'Either blend');
+        var unit  = /bottle/i.test(t.size) ? '/bottle' : '/bag';
+        return '<li class="beef-price-row">' +
+                 '<span class="beef-price-cut">' + esc(t.size) + '</span>' +
+                 '<span class="beef-price-stock">' + esc(badge) + '</span>' +
+                 '<span class="beef-price-amt">' + price(t.price) +
+                   '<span class="beef-price-unit">' + unit + '</span></span>' +
+               '</li>';
+      }).join('');
     }
 
-    /* \u2500\u2500 The honest footnote \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    /* ── Wholesale, as a conversation rather than a price ──────── */
+    var wBtn = document.getElementById('seasoningWholesaleBtn');
+    if (wBtn) {
+      var offerWholesale = wholesale.length > 0 && !showWholesale;
+      wBtn.hidden = !offerWholesale;
+      if (offerWholesale) {
+        wBtn.addEventListener('click', function () {
+          var planIn = document.getElementById('contactPlan');
+          if (planIn) { planIn.value = 'seasonings-wholesale'; planIn.dataset.pickupDate = ''; }
+          var contact = document.getElementById('contact');
+          if (contact) contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(function () {
+            var inquiry = document.getElementById('contactInquiry');
+            var message = document.getElementById('contactMessage');
+            if (inquiry) {
+              for (var i = 0; i < inquiry.options.length; i++) {
+                if (inquiry.options[i].text === 'Wholesale / B2B') { inquiry.selectedIndex = i; break; }
+              }
+            }
+            if (message && !message.value) {
+              message.value = 'Please send me the wholesale sheet for Signature Seasonings. '
+                            + 'I\u2019m interested in cases and 32 oz bags.';
+            }
+          }, 80);
+        });
+      }
+    }
+
+    /* \u2500\u2500 The honest footnote \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+       A price on the card face looks like a price you can pay, so
+       say plainly that it is not one yet. */
     var note = document.getElementById('seasoningPreviewNote');
     if (note) {
       if (onSale) {
@@ -1586,27 +1603,6 @@
             'tell you when they drop.';
       }
     }
-
-    /* \u2500\u2500 Collapsed summary line \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
-    var drop = document.getElementById('seasoningDrop');
-    if (!drop || !tiers.length) { if (drop) drop.hidden = true; return; }
-
-    /* Kept short on purpose: the collapsed row is one line in a narrow
-       card, and a second line pushes the three shop cards out of step. */
-    function describe() {
-      var n = blends.length + (blends.length === 1 ? ' blend' : ' blends');
-      if (showWholesale && wholesale.length && retail.length) {
-        return n + ' \u00b7 retail & wholesale prices';
-      }
-      if (retail.length) {
-        var low = Math.min.apply(null, retail.map(function (t) { return t.price; }));
-        return n + ' \u00b7 prices from ' + price(low);
-      }
-      return n + ' \u00b7 see prices';
-    }
-
-    wireAnimatedDrop(drop, '.seasoning-drop-summary', '.seasoning-drop-track',
-                     document.getElementById('seasoningDropSummaryText'), describe);
   })();
 
   /* Waitlist buttons drop the customer into the contact form with the

@@ -157,10 +157,16 @@ var BFF_SEASONINGS_LAUNCH = 'April 2027';
    exists, or the card will promise something the site cannot do.
 
      onSale         false  → preview only, launching on the date above
-     showWholesale  false  → publish retail prices only, and replace the
-                             wholesale rows with a single "ask us" line.
-                             Set this to false if you would rather not
-                             show a shop what a case costs you to sell.
+     showWholesale  false  → retail price on the card, and the wholesale
+                             tiers behind a single "ask for a sheet"
+                             line that opens the contact form.
+
+                             This is deliberately off. A shop pays $8
+                             for the bottle a household pays $14 for,
+                             and printing both on the same card teaches
+                             every retail customer that they are paying
+                             75% over trade. Turning it on puts the
+                             wholesale rows back on the public page.
 
    blends → name, ingredient line and serving suggestion, all three
             copied word for word from the printed label (Rev 2, 3.5in
@@ -181,7 +187,7 @@ var BFF_SEASONINGS_LAUNCH = 'April 2027';
 
 var BFF_SEASONINGS = {
   onSale:        false,
-  showWholesale: true,
+  showWholesale: false,
 
   blends: [
     { key:  'garlic-pepper',
