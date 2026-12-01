@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=108" />
+  <link rel="stylesheet" href="css/style.css?v=109" />
 </head>
 <body>
 
@@ -273,20 +273,12 @@
           <h3 class="shop-card-title">Signature Seasonings</h3>
           <p class="shop-card-desc" id="seasoningsDesc">Hand-crafted blends, Georgia-made. Be first to know when they drop.</p>
           <div class="seasoning-flavors" id="seasoningBlends"></div>
-          <details class="seasoning-drop" id="seasoningDrop">
-            <summary class="seasoning-drop-summary">
-              <span class="seasoning-drop-summary-text" id="seasoningDropSummaryText">Sizes &amp; prices</span>
-              <svg class="seasoning-drop-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
-                   stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-                   aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-            </summary>
-            <div class="seasoning-drop-track">
-              <div class="seasoning-drop-inner">
-                <div id="seasoningPrices"></div>
-                <p class="seasoning-preview-note" id="seasoningPreviewNote"></p>
-              </div>
-            </div>
-          </details>
+          <ul class="beef-price-list" id="seasoningPrices"></ul>
+          <button type="button" class="seasoning-wholesale" id="seasoningWholesaleBtn" hidden>
+            <span>Wholesale &amp; private label</span>
+            <span class="seasoning-wholesale-cue">Ask for a sheet &#8594;</span>
+          </button>
+          <p class="seasoning-preview-note" id="seasoningPreviewNote"></p>
           <div class="seasoning-attrs">
             <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>No fillers, no preservatives</div>
             <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>Small batch, made to order</div>
@@ -780,8 +772,8 @@
 
 
 
-  <script src="js/bff-config.js?v=108"></script>
-  <script src="js/bff-supabase.js?v=108"></script>
-  <script src="js/main.js?v=108"></script>
+  <script src="js/bff-config.js?v=109"></script>
+  <script src="js/bff-supabase.js?v=109"></script>
+  <script src="js/main.js?v=109"></script>
 </body>
 </html>
