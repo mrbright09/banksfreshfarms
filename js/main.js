@@ -119,8 +119,13 @@
       var el = document.getElementById(id);
       if (el) el.hidden = !on;
     });
-    var closed = document.getElementById('packClosedNote');
-    if (closed) closed.hidden = on;
+    /* The same explanation on the shop card, not just inside the modal:
+       without it the card is one price and a lot of nothing, and never
+       says why the subscription people heard about is missing. */
+    ['packClosedNote', 'eggClosedNote'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = on;
+    });
 
     var txt = {
       shopSingleAmt:  money(p.singleDozen),
