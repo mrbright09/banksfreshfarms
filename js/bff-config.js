@@ -162,7 +162,12 @@ var BFF_SEASONINGS_LAUNCH = 'April 2027';
                              Set this to false if you would rather not
                              show a shop what a case costs you to sell.
 
-   blends → name is what the customer reads, note is the ingredient line.
+   blends → name, ingredient line and serving suggestion, all three
+            copied word for word from the printed label (Rev 2, 3.5in
+            square, 5.5 oz / 156 g). If the label is reprinted, change
+            them here to match it. The site must never list an
+            ingredient the pack does not, or in a different order:
+            the declaration is a legal statement, not marketing copy.
    tiers  → one row per way to buy. 'audience' groups them on the card;
             'price' is per unit in dollars; 'min' is the smallest order
             and shows as "12+ bottles". Delete or add a tier here and the
@@ -173,10 +178,17 @@ var BFF_SEASONINGS = {
   showWholesale: true,
 
   blends: [
-    { key: 'garlic-pepper', name: 'Garlic Cracked Pepper',
-      note: 'Roasted garlic, cracked black pepper, sea salt' },
-    { key: 'lemon-pepper',  name: 'Lemon Pepper',
-      note: 'Lemon, cracked black pepper, sea salt' }
+    { key:  'garlic-pepper',
+      name: 'Garlic & Cracked Pepper',
+      note: 'Onion powder, garlic powder, dehydrated minced garlic, ' +
+            'cracked black pepper, parsley, Celtic salt',
+      use:  'Steaks, burgers, chicken and roasted vegetables' },
+
+    { key:  'lemon-pepper',
+      name: 'Lemon Pepper',
+      note: 'Black pepper, lemon peel, garlic powder, onion powder, ' +
+            'parsley, Celtic salt',
+      use:  'Chicken, seafood, vegetables and grilled meats' }
   ],
 
   tiers: [

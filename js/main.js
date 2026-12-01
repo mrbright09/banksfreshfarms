@@ -1499,6 +1499,8 @@
       pills.innerHTML = blends.map(function (b) {
         return '<span class="seasoning-pill seasoning-pill--blend">' + esc(b.name) +
                (b.note ? '<span class="seasoning-pill-note">' + esc(b.note) + '</span>' : '') +
+               (b.use  ? '<span class="seasoning-pill-use">Perfect for ' +
+                         esc(b.use).toLowerCase() + '</span>' : '') +
                '</span>';
       }).join('');
     }
