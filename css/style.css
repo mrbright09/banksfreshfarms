@@ -4337,11 +4337,14 @@ button.beef-modal-photo-item:focus-visible {
 
 /* ── Seasoning price row ──────────────────────────────────────────
    The retail price uses the egg card's row markup so all three shop
-   cards read alike. Only the wholesale invitation is bespoke: it is
-   an opening for a conversation, not a price, so it is drawn as a
-   dashed invitation rather than another row of figures.            */
+   cards read alike.                                                */
 
-.seasoning-wholesale {
+/* ── Card invitation ──────────────────────────────────────────────
+   An opening for a conversation rather than a thing to buy: ask us
+   for a wholesale sheet, tell me when the subscription reopens. Drawn
+   dashed so it never reads as a price or a primary button.         */
+
+.card-invite {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -4362,7 +4365,7 @@ button.beef-modal-photo-item:focus-visible {
   transition: border-color 0.2s, background 0.2s, color 0.2s;
   -webkit-tap-highlight-color: transparent;
 }
-.seasoning-wholesale-cue {
+.card-invite-cue {
   flex-shrink: 0;
   font-size: 10px;
   font-weight: 700;
@@ -4370,12 +4373,12 @@ button.beef-modal-photo-item:focus-visible {
   text-transform: uppercase;
   color: #7A4A1A;
 }
-.seasoning-wholesale:hover {
+.card-invite:hover {
   border-color: rgba(26,15,10,0.42);
   background: rgba(26,15,10,0.06);
   color: rgba(26,15,10,0.9);
 }
-.seasoning-wholesale:focus-visible {
+.card-invite:focus-visible {
   outline: 2px solid var(--gold);
   outline-offset: 2px;
 }

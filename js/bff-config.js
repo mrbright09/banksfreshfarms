@@ -47,7 +47,16 @@ var BFF_ATLANTA_DATES = [
 
 var BFF_PROMO_FREE_DOZEN = {
   active:  true,
-  endDate: '2026-09-30'
+  endDate: '2026-09-30',
+
+  /* When the subscription comes back. While enrollment is closed the
+     egg card invites people to join the list for it, and this is the
+     word it uses: 'spring', 'March', 'next season'. The flock decides
+     this, not a calendar, so it is a word and not a date.
+
+     Set it to '' and the invitation disappears, leaving only the note
+     explaining that the season is over. */
+  reopens: 'spring'
 };
 
 /* ─── Egg Pricing ──────────────────────────────────────────────────────
