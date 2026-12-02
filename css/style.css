@@ -675,6 +675,12 @@ ul  { list-style: none; }
   max-width: 1100px;
   margin: 0 auto;
   padding: 0 40px 80px;
+  /* Each card stands at its own height. Stretching them to match the
+     tallest is what produced the empty space, and the photograph can
+     only absorb it by being a different size on every card. A card
+     that ends where its content ends wastes nothing and keeps all
+     three photos identical. */
+  align-items: start;
 }
 
 .shop-card {
@@ -695,10 +701,11 @@ ul  { list-style: none; }
 
 .shop-card-photo {
   width: 100%;
-  /* 4:3 is the floor. flex-grow lets the photo take whatever height
-     the row has spare, so no card carries a void. */
+  /* One height on every card. Nothing stretches: the grid lets each
+     card stand at its own height instead, so a uniform photo costs no
+     empty space. */
   aspect-ratio: 4 / 3;
-  flex: 1 1 auto;
+  flex: 0 0 auto;
   overflow: hidden;
   line-height: 0;
   position: relative;
@@ -747,11 +754,8 @@ ul  { list-style: none; }
   color: var(--gold);
 }
 
-/* The grid stretches every card to the tallest in the row. The slack
-   used to land in the body, where margin-top:auto on the button pushed
-   it into one void above the button — worst on the cards with least to
-   say. It goes to the photograph instead: the cards stay level and
-   bottom-aligned, and the spare height becomes picture. */
+/* No stretching, so nothing to absorb: the body is its own height and
+   the card ends where its content ends. See .shop-grid for why. */
 .shop-card-body {
   padding: 22px 20px 24px;
   background: var(--bg-card-light);
@@ -927,12 +931,9 @@ ul  { list-style: none; }
   scroll-snap-align: start;
 }
 
-/* One card fills the screen at a time here, so matching their heights
-   buys nothing — and letting the photo absorb the slack, as the desktop
-   grid does, would hand the emptiest card a full-screen photograph.
-   Each card takes its own height instead. */
-.shop-section--carousel .shop-grid { align-items: flex-start; }
-.shop-section--carousel .shop-card-photo { flex: 0 0 auto; }
+/* Cards take their own height here too, which the base rule already
+   does — one card fills the screen at a time, so matching heights
+   would buy nothing anyway. */
 
 .shop-carousel-dots {
   display: flex;
@@ -4338,6 +4339,64 @@ button.beef-modal-photo-item:focus-visible {
 /* ── Seasoning price row ──────────────────────────────────────────
    The retail price uses the egg card's row markup so all three shop
    cards read alike.                                                */
+
+/* ── Card disclosure ──────────────────────────────────────────────
+   Secondary matter folded away so a card is as tall as what it is
+   actually selling. Same motion as the beef cuts list.             */
+
+.card-drop {
+  margin-bottom: 16px;
+  border-top: 1px solid rgba(60,32,10,0.18);
+  border-bottom: 1px solid rgba(60,32,10,0.18);
+}
+.card-drop-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 13px 2px;
+  min-height: 44px;
+  cursor: pointer;
+  list-style: none;
+  font-family: 'Lato', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: rgba(26,15,10,0.85);
+}
+.card-drop-summary::-webkit-details-marker { display: none; }
+.card-drop-summary:hover { color: rgba(26,15,10,1); }
+.card-drop-summary:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.card-drop-chevron {
+  flex-shrink: 0;
+  color: rgba(60,32,10,0.6);
+  transition: transform 0.26s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.card-drop.is-open .card-drop-chevron { transform: rotate(180deg); }
+.card-drop-track {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.card-drop.is-open .card-drop-track {
+  grid-template-rows: 1fr;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+.card-drop-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+.card-drop .seasoning-attrs { margin: 2px 0 12px; }
+.card-drop .card-invite { margin-bottom: 14px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-drop-track,
+  .card-drop-chevron { transition: none; }
+}
 
 /* ── Card invitation ──────────────────────────────────────────────
    An opening for a conversation rather than a thing to buy: ask us

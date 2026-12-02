@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=111" />
+  <link rel="stylesheet" href="css/style.css?v=112" />
 </head>
 <body>
 
@@ -163,7 +163,7 @@
         </div>
         <div class="shop-card-body">
           <h3 class="shop-card-title">Pasture-Raised Eggs</h3>
-          <p class="shop-card-desc">Farm-fresh, collected daily. Pick up in Savannah or Atlanta.</p>
+          <p class="shop-card-desc" id="eggCardDesc">Hand collected daily. Pick up in Savannah or Atlanta.</p>
           <ul class="beef-price-list">
             <li class="beef-price-row">
               <span class="beef-price-cut">Single Dozen</span>
@@ -280,16 +280,28 @@
           <p class="shop-card-desc" id="seasoningsDesc">Hand-crafted blends, Georgia-made. Be first to know when they drop.</p>
           <div class="seasoning-flavors" id="seasoningBlends"></div>
           <ul class="beef-price-list" id="seasoningPrices"></ul>
-          <button type="button" class="card-invite" id="seasoningWholesaleBtn" hidden>
-            <span>Wholesale &amp; private label</span>
-            <span class="card-invite-cue">Ask for a sheet &#8594;</span>
-          </button>
           <p class="seasoning-preview-note" id="seasoningPreviewNote"></p>
-          <div class="seasoning-attrs">
-            <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>No fillers, no preservatives</div>
-            <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>Small batch, made to order</div>
-            <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>Built for beef, eggs &amp; everything</div>
-          </div>
+          <details class="card-drop" id="seasoningDrop">
+            <summary class="card-drop-summary">
+              <span class="card-drop-text">Wholesale &amp; private label</span>
+              <svg class="card-drop-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                   aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <div class="card-drop-track">
+              <div class="card-drop-inner">
+                <div class="seasoning-attrs">
+                  <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>No fillers, no preservatives</div>
+                  <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>Small batch, made to order</div>
+                  <div class="seasoning-attr"><span class="seasoning-attr-dot"></span>Built for beef, eggs &amp; everything</div>
+                </div>
+                <button type="button" class="card-invite" id="seasoningWholesaleBtn" hidden>
+                  <span>Cases and 32 oz bags</span>
+                  <span class="card-invite-cue">Ask for a sheet &#8594;</span>
+                </button>
+              </div>
+            </div>
+          </details>
           <a href="#contact" class="shop-card-btn shop-card-btn--soon" id="seasoningsNotifyBtn">Get Notified</a>
         </div>
       </div>
@@ -778,8 +790,8 @@
 
 
 
-  <script src="js/bff-config.js?v=111"></script>
-  <script src="js/bff-supabase.js?v=111"></script>
-  <script src="js/main.js?v=111"></script>
+  <script src="js/bff-config.js?v=112"></script>
+  <script src="js/bff-supabase.js?v=112"></script>
+  <script src="js/main.js?v=112"></script>
 </body>
 </html>
