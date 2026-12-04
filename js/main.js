@@ -127,6 +127,17 @@
       if (el) el.hidden = on;
     });
 
+    /* Single dozens do not collect on the second weekend the way the
+       subscription and the beef do. Say which day, because nothing on
+       the site books one. */
+    var sdp = (typeof BFF_SINGLE_DOZEN_PICKUP === 'string')
+            ? BFF_SINGLE_DOZEN_PICKUP.trim() : '';
+    var eggDesc = document.getElementById('eggCardDesc');
+    if (eggDesc && sdp) {
+      eggDesc.textContent = 'Hand collected daily. Pick up in Savannah or Atlanta on the '
+                          + sdp + '.';
+    }
+
     /* A closed season is still a season people want to be told about.
        Rather than only apologising for the gap, the card collects the
        list for the reopening while the hens are off. */
@@ -1485,7 +1496,7 @@
       return (n % 1) ? '$' + n.toFixed(2) : '$' + n;
     }
 
-    /* \u2500\u2500 Headline copy \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    /* ── Headline copy ───────────────────────────────────────── */
     var badge = document.getElementById('seasoningsBadge');
     var desc  = document.getElementById('seasoningsDesc');
     var btn   = document.getElementById('seasoningsNotifyBtn');
@@ -1536,7 +1547,7 @@
       });
     }
 
-    /* \u2500\u2500 Blend pills \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 */
+    /* ── Blend pills ─────────────────────────────────────────── */
     var pills = document.getElementById('seasoningBlends');
     if (pills && blends.length) {
       /* One tile per blend: the label big enough to read, its name under
@@ -1630,7 +1641,14 @@
       }
     }
 
-    /* \u2500\u2500 The honest footnote \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500
+    /* Secondary matter folded away so the card stands as tall as what
+       it is actually selling. Same motion as the beef cuts list. The
+       preview note above stays in the open: a price somebody can see
+       needs its caveat where they can see it too. */
+    var drop = document.getElementById('seasoningDrop');
+    if (drop) wireAnimatedDrop(drop, '.card-drop-summary', '.card-drop-track');
+
+    /* ── The honest footnote ────────────────────────────────────
        A price on the card face looks like a price you can pay, so
        say plainly that it is not one yet. */
     var note = document.getElementById('seasoningPreviewNote');

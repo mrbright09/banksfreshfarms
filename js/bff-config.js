@@ -22,6 +22,20 @@ var BFF_ATLANTA_DATES = [
   /* Example: '2026-07-12', '2026-08-02' */
 ];
 
+/* ─── Single-Dozen Pickup ──────────────────────────────────────────────
+   When someone collecting a one-off dozen comes to get it.
+
+   NOTE THAT THIS IS NOT THE SAME DAY as the Family Subscription and the
+   beef, which both collect on the SECOND WEEKEND and are worked out in
+   code from the calendar. A single dozen is the 1st and 3rd Saturday.
+   Two schedules, deliberately, so do not "fix" one to match the other.
+
+   Written as words rather than computed, because nothing on the site
+   books a single-dozen date — it only tells the customer when to come.
+   Set it to '' and the line comes off the egg card.                     */
+
+var BFF_SINGLE_DOZEN_PICKUP = '1st and 3rd Saturday';
+
 /* ─── Season Offer ─────────────────────────────────────────────────────
    Enrollment at the season rate, open until the end of September.
 
