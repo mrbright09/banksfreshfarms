@@ -931,9 +931,22 @@ ul  { list-style: none; }
   scroll-snap-align: start;
 }
 
-/* Cards take their own height here too, which the base rule already
-   does — one card fills the screen at a time, so matching heights
-   would buy nothing anyway. */
+/* On a phone the cards match each other again, and the slack is spread
+   through the body as breathing room rather than pooled into one void
+   above the button. That void is what made the desktop grid ugly; a
+   third of it between each row just reads as generous spacing.
+
+   Done here and not on the desktop grid because the trade differs. On
+   desktop you see all three at once and the photo can absorb the slack
+   invisibly. Here you see one card at a time, so the photo would grow
+   to fill the screen — and the only other way to level them is to fold
+   the labels away, which costs more than the unevenness does. */
+.shop-section--carousel .shop-grid { align-items: stretch; }
+.shop-section--carousel .shop-card-body {
+  flex: 1 1 auto;
+  justify-content: space-between;
+}
+.shop-section--carousel .shop-card-btn { margin-top: 0; }
 
 .shop-carousel-dots {
   display: flex;
